@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVision | Крупнейший кинотеатр онлайн</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Swiper JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="pstyle.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <i class="fas fa-clapperboard"></i>
+            </div>
+            <div class="preloader-text">CineVision</div>
+            <div class="preloader-progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <i class="fas fa-film"></i>
+                <span>Cine<span>Vision</span></span>
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li><a href="#home" class="nav__link active-link">Главная</a></li>
+                    <li><a href="#trending" class="nav__link">Тренды 🔥</a></li>
+                    <li><a href="#popular" class="nav__link">Популярные</a></li>
+                    <li><a href="#new" class="nav__link">Новинки</a></li>
+                    <li><a href="#coming" class="nav__link">Скоро</a></li>
+                    <li><a href="#top250" class="nav__link">Топ-250</a></li>
+                    <li><a href="#series" class="nav__link">Сериалы</a></li>
+                    <li><a href="#cartoons" class="nav__link">Мультфильмы</a></li>
+                </ul>
+                
+                <div class="nav__actions">
+                    <div class="nav__search">
+                        <i class="fas fa-search" id="search-btn"></i>
+                        <input type="text" id="search-input" placeholder="Поиск фильмов...">
+                    </div>
+                    <div class="nav__user">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="nav__close" id="nav-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal Window -->
+    <div class="modal" id="movie-modal">
+        <div class="modal__content">
+            <div class="modal__close" id="modal-close">&times;</div>
+            <div class="modal__body">
+                <div class="modal__poster">
+                    <img src="" alt="" id="modal-img">
+                </div>
+                <div class="modal__info">
+                    <div class="modal__badge" id="modal-badge"></div>
+                    <h2 id="modal-title"></h2>
+                    <div class="modal__details" id="modal-details"></div>
+                    <div class="modal__rating" id="modal-rating"></div>
+                    <p id="modal-description"></p>
+                    <div class="modal__buttons">
+                        <button class="modal__btn primary"><i class="fas fa-play"></i> Смотреть</button>
+                        <button class="modal__btn secondary"><i class="fas fa-plus"></i> В список</button>
+                        <button class="modal__btn secondary"><i class="fas fa-share"></i> Поделиться</button>
+                    </div>
+                    <div class="modal__cast">
+                        <h4>В главных ролях:</h4>
+                        <div class="cast-list" id="modal-cast"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main">
+        <!-- Hero Section с видеофоном -->
+        <section class="hero" id="home">
+            <div class="hero__bg">
+                <video autoplay muted loop playsinline id="hero-video">
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-reel-of-film-strip-1547-large.mp4" type="video/mp4">
+                </video>
+                <div class="hero__overlay"></div>
+            </div>
+            <div class="hero__content container">
+                <div class="hero__badge">
+                    <i class="fas fa-trophy"></i> Более 10 000 фильмов
+                </div>
+                <h1 class="hero__title">
+                    Бесконечный мир<br>
+                    <span class="gradient-text">кино</span>
+                </h1>
+                <p class="hero__description">
+                    Смотрите лучшие фильмы, сериалы и шоу в отличном качестве. 
+                    Ежедневное обновление контента, персональные рекомендации и многое другое.
+                </p>
+                <div class="hero__buttons">
+                    <button class="hero__btn primary">
+                        <i class="fas fa-play"></i> Начать просмотр
+                    </button>
+                    <button class="hero__btn secondary">
+                        <i class="fas fa-info-circle"></i> Подробнее
+                    </button>
+                </div>
+                <div class="hero__stats">
+                    <div class="stat">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Фильмов</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">2K+</span>
+                        <span class="stat-label">Сериалов</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Эксклюзивов</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__scroll">
+                <span>Листайте вниз</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Trending Section ОГРОМНЫЙ слайдер -->
+        <section class="section trending" id="trending" data-aos="fade-up">
+            <div class="container">
+                <div class="section__header">
+                    <div>
+                        <div class="section__badge">
+                            <i class="fas fa-fire"></i> САМЫЕ ОБСУЖДАЕМЫЕ
+                        </div>
+                        <h2 class="section__title">Тренды <span class="gradient-text">этой недели</span></h2>
+                    </div>
+                    <div class="swiper-nav">
+                        <div class="swiper-button-prev trending-prev">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="swiper-button-next trending-next">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper trending-swiper">
+                    <div class="swiper-wrapper" id="trending-wrapper">
+                        <!-- Заполняется JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Section с фильтрацией -->
+        <section class="section popular" id="popular" data-aos="fade-up">
+            <div class="container">
+                <div class="section__header">
+                    <div>
+                        <div class="section__badge">
+                            <i class="fas fa-chart-line"></i> ВЫБОР ЗРИТЕЛЕЙ
+                        </div>
+                        <h2 class="section__title">Популярные <span class="gradient-text">фильмы</span></h2>
+                    </div>
+                </div>
+
+                <div class="popular__filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="action">Боевики</button>
+                    <button class="filter-btn" data-filter="comedy">Комедии</button>
+                    <button class="filter-btn" data-filter="drama">Драмы</button>
+                    <button class="filter-btn" data-filter="sci-fi">Фантастика</button>
+                    <button class="filter-btn" data-filter="thriller">Триллеры</button>
+                    <button class="filter-btn" data-filter="horror">Ужасы</button>
+                </div>
+
+                <div class="movies-grid" id="popular-grid"></div>
+
+                <div class="load-more">
+                    <button class="load-more__btn" id="load-more-popular">
+                        Загрузить ещё <i class="fas fa-spinner"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Новинки кино -->
+        <section class="section new" id="new" data-aos="fade-up">
+            <div class="container">
+                <div class="section__header">
+                    <div>
+                        <div class="section__badge">
+                            <i class="fas fa-star"></i> ТОЛЬКО В КИНО
+                        </div>
+                        <h2 class="section__title">Новинки <span class="gradient-text">2024-2025</span></h2>
+                    </div>
+                </div>
+                <div class="movies-grid" id="new-grid"></div>
+            </div>
+        </section>
+
+        <!-- Категории баннер -->
+        <section class="category-banner" data-aos="zoom-in">
+            <div class="container">
+                <div class="category-banner__content">
+                    <div class="category-banner__text">
+                        <h2>Выбери свой <span class="gradient-text">жанр</span></h2>
+                        <p>Более 20 жанров на любой вкус</p>
+                    </div>
+                    <div class="category-banner__grid">
+                        <div class="category-card" data-genre="action">
+                            <i class="fas fa-fist-raised"></i>
+                            <span>Боевики</span>
+                        </div>
+                        <div class="category-card" data-genre="comedy">
+                            <i class="fas fa-laugh"></i>
+                            <span>Комедии</span>
+                        </div>
+                        <div class="category-card" data-genre="drama">
+                            <i class="fas fa-theater-masks"></i>
+                            <span>Драмы</span>
+                        </div>
+                        <div class="category-card" data-genre="sci-fi">
+                            <i class="fas fa-rocket"></i>
+                            <span>Фантастика</span>
+                        </div>
+                        <div class="category-card" data-genre="horror">
+                            <i class="fas fa-ghost"></i>
+                            <span>Ужасы</span>
+                        </div>
+                        <div class="category-card" data-genre="romance">
+                            <i class="fas fa-heart"></i>
+                            <span>Мелодрамы</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coming Soon -->
+        <section class="section coming" id="coming" data-aos="fade-up">
+            <div class="container">
+                <div class="section__header">
+                    <div>
+                        <div class="section__badge">
+                            <i class="fas fa-calendar-alt"></i> ОЖИДАНИЕ
+                        </div>
+                        <h2 class="section__title">Скоро <span class="gradient-text">выйдут</span></h2>
+                    </div>
+                </div>
+                <div class="coming-grid" id="coming-grid"></div>
+            </div>
+        </section>
+
+        <!-- Top 250 с нумерацией -->
+        <section class="section top250" id="top250" data-aos="fade-up">
+            <div class="container">
+                <div class="section__header">
+                    <div>
+                        <div class="section__badge">
+                            <i class="fas fa-crown"></i> ЛУЧШИЕ ИЗ ЛУЧШИХ
+                        </div>
+                        <h2 class="section__title">Топ-250 <span class="gradient-text">лучших фильмов</span></h2>
+                    </div>
+                </div>
+                <div class="top250-grid" id="top250-grid"></div>
+            </div>
+        </section>
+
+        <!-- Сериалы -->
+        <section class="section series" id="series" data-aos="fade-up">
+            <div class="container">
+                <div class="section__header">
+                    <div>
+                        <div class="section__badge">
+                            <i class="fas fa-tv"></i> ЛУЧШИЕ СЕРИАЛЫ
+                        </div>
+                        <h2 class="section__title">Популярные <span class="gradient-text">сериалы</span></h2>
+                    </div>
+                </div>
+                <div class="series-grid" id="series-grid"></div>
+            </div>
+        </section>
+
+        <!-- Мультфильмы -->
+        <section class="section cartoons" id="cartoons" data-aos="fade-up">
+            <div class="container">
+                <div class="section__header">
+                    <div>
+                        <div class="section__badge">
+                            <i class="fas fa-child"></i> ДЛЯ ВСЕЙ СЕМЬИ
+                        </div>
+                        <h2 class="section__title">Лучшие <span class="gradient-text">мультфильмы</span></h2>
+                    </div>
+                </div>
+                <div class="movies-grid" id="cartoons-grid"></div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter" data-aos="fade-up">
+            <div class="container">
+                <div class="newsletter__content">
+                    <div class="newsletter__icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h3>Будьте в курсе новинок</h3>
+                    <p>Подпишитесь на рассылку и получайте персональные рекомендации</p>
+                    <form class="newsletter__form">
+                        <input type="email" placeholder="Ваш email">
+                        <button type="submit">Подписаться <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <a href="#" class="footer__logo">
+                        <i class="fas fa-film"></i>
+                        <span>Cine<span>Vision</span></span>
+                    </a>
+                    <p>Крупнейшая платформа для просмотра фильмов, сериалов и шоу в отличном качестве.</p>
+                    <div class="footer__social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4>Контент</h4>
+                    <ul>
+                        <li><a href="#">Фильмы</a></li>
+                        <li><a href="#">Сериалы</a></li>
+                        <li><a href="#">Мультфильмы</a></li>
+                        <li><a href="#">Аниме</a></li>
+                        <li><a href="#">Шоу</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                        <li><a href="#">Партнёрам</a></li>
+                        <li><a href="#">Реклама</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Политика</a></li>
+                        <li><a href="#">Условия</a></li>
+                        <li><a href="#">Обратная связь</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Приложения</h4>
+                    <div class="footer__apps">
+                        <a href="#"><i class="fab fa-apple"></i> App Store</a>
+                        <a href="#"><i class="fab fa-google-play"></i> Google Play</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2025 CineVision. Все права защищены.</p>
+                <div class="footer__links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Пользовательское соглашение</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="pjava.js"></script>
+</body>
+</html>

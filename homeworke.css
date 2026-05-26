@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    font-family: sans-serif;
+}
+a{
+    text-decoration: none;
+    color: inherit;
+}
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 30px;
+}
+.menu {
+    display: flex;
+    gap: 49px;
+    color: #696871;
+    font-size: 15px;
+}
+.menu li{
+    padding-bottom: 10px;
+    transition: .3s;
+    border-bottom: 2px solid transparent;
+}
+.menu li:hover{
+    color: black;
+    border-bottom: 2px solid #5454d4;
+}
+.btn {
+    border: none;
+    background-color: #FF7143;
+    color: white;
+    padding: 19px 60px;
+    font-size: 17px;
+    border-radius: 10px;
+}
+.btn2 {
+    border: none;
+    background-color: #5454D4;
+    color: white;
+    padding: 19px 60px;
+    font-size: 17px;
+    border-radius: 10px;
+}
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 100px;
+}
+.left-part h1 {
+    font-size: 80px;
+    line-height: 77px;
+}
+.left-part p {
+    font-size: 20px;
+    color: #696871;
+    line-height: 30px;
+    margin-top: 0;
+}
+
+.logos {
+    justify-content: center;
+    display: flex;
+    gap: 120px;
+    margin-right: 20px;
+}
+.leftt-part h1{
+    font-size: 80px;
+    line-height: 77px;
+}
+.leftt-part p {
+    font-size: 20px;
+    color: #696871;
+    line-height: 30px;
+    margin-top: 0;
+}
+.lefft-part h1{
+    font-size: 80px;
+    line-height: 77px;
+    margin-left: 185px;
+}
+.lefft-part p {
+    font-size: 20px;
+    color: #696871;
+    line-height: 30px;
+    margin-top: 0;
+    margin-left: 185px;
+}
+.er{
+    width: 556px;
+    margin-bottom: 30px;
+}
+.ggf{
+    width: 459px;
+}
+.qw{
+    margin-right: 200px;
+}
+.rrr{
+    margin-left: 165px;
+    margin-bottom: 30px;
+}
+.ere{
+    margin-bottom: 30px;
+}
+.chtoto_strannoe{
+   display: flex;
+   margin: 224px;
+}
+.df{
+   margin-right: 130px;
+}
+h3{
+    text-align: center;
+}
+p{
+    text-align: center;
+    font-size: 15px;
+    color: #696871;
+}
+h1{
+    font-size: 50px;
+    width: 523px;
+}
+.jh{
+    border: none;
+    background-color: #5454D4;
+    color: white;
+    padding: 19px 60px;
+    font-size: 17px;
+        border-radius: 4px;
+}
+.hj{
+    border: none;
+    background-color: #F7F7FB;
+    color: black;
+    padding: 19px 60px;
+    font-size: 17px;
+}
+.asasd{
+    color: #F7F7FB;
+    margin-left: 242px;
+}
+.div{
+    margin-left: 165px;
+    display: flex;
+}
+.net{
+
+}
